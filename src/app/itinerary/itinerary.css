@@ -208,8 +208,8 @@
 }
 
 .view-button{
-    background-color: #eef3ea;
-    color: #374151;
+     background-color: #2F4538;
+    color: #ffff;
 }
 
 .view-button.selected, .add-activity-button {
@@ -342,7 +342,8 @@
 
 .daily-itinerary{
   background-color: #fff;
-  border-radius: 5px;
+  border-radius: 12px;
+  padding: 20;
 }
 
 /* 6. Trip overview */

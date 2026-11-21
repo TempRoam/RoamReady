@@ -86,7 +86,7 @@ export default function ItineraryPage() {
                                     <button type="button" className="view-button selected" aria-pressed="true" disabled>
                                         List
                                     </button>
-                                    <button type="button" className="view-button" aria-pressed="false" disabled>
+                                    <button type="button" className="view-button" aria-pressed="true" disabled>
                                         Calendar 
                                     </button>
                                 </div>
@@ -108,9 +108,10 @@ export default function ItineraryPage() {
                                         <h3>Senso-ji Temple</h3>
                                         <p className="activity-location">Asakusa</p>
                                         <p className="activity-description">Explore Tokyo's oldest and most famous temple, with its historic streets and vibrant atmosphere.</p>
+                                        <span className="activity-category culture">Culture</span>
                                     </div>
 
-                                    <span className="activity-category culture">Culture</span>
+                                    
                                 </article>
                             </li>
                             
@@ -125,9 +126,10 @@ export default function ItineraryPage() {
                                         <h3>Lunch at Tsukiji</h3>
                                         <p className="activity-location">Tsukiji Outer Maket</p>
                                         <p className="activity-description">Enjoy fresh seafood and local favorites at Tokyo's iconic market.</p>
+                                         <span className="activity-category food">Food</span>
                                     </div>
 
-                                    <span className="activity-category food">Food</span>
+                                   
                                 </article>
                             </li>
                             {/*Activity 3*/}
@@ -142,9 +144,10 @@ export default function ItineraryPage() {
                                         <h3>Explore Shibuya</h3>
                                         <p className="activity-location">Shibuya Crossing</p>
                                         <p className="activity-description">Experience Tokyo's most famous intersection and vibrant shopping district.</p>
+                                        <span className="activity-category sightseeing">Sightseeing</span>
                                     </div>
 
-                                    <span className="activity-category sightseeing">Sightseeing</span>
+                                    
                                 </article>
                             </li>
                         </ol>
