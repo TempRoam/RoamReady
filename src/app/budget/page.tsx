@@ -39,12 +39,12 @@ export default function BudgetPage() {
 
    return (
         <main className="budget-page">
-            <header className="budget-hero">
-                <div>
+            <section className="budget-hero">
+                <div className="budget-content">
                     <p className="budget-destination">Tokyo, Japan</p>
-                    <h1>Trip Budget</h1>
-                    <p>Plan your spending. Enjoy your adventure.</p>
-                    <div className="budget-trip-details">
+                    <h1 id="trip-title">Your Trip Budget</h1>
+                    <p className="btrip-tagline">Plan your spending. Enjoy your adventure.</p>
+                    <div className="btrip-meta">
                         <span>May 12–16, 2027</span>
                         <span>Tokyo, Japan</span>
                     </div>
@@ -55,7 +55,7 @@ export default function BudgetPage() {
                     src="/images/Japan.jpg"
                     alt="Japan Image"
                 />
-            </header>
+            </section>
 
             <dl className="budget-summary">
                 {summaries.map(({ label, amount }) => (
