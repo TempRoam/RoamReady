@@ -256,8 +256,6 @@ export async function POST(
 
     const { supabase, user, trip, id } = result;
 
-    // Owners may create activities directly.
-    // Other users must have an editor membership.
     if (trip.user_id !== user.id) {
       const { data: membership, error } = await supabase
         .from("trip_members")
@@ -332,7 +330,6 @@ export async function POST(
       );
     }
 
-    // RLS checks permissions again when the row is inserted.
     const { data, error } = await supabase
       .from("activities")
       .insert({
