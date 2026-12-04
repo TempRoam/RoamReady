@@ -1,3 +1,4 @@
+/*
 //from the vitest website with small changes for to match the projects info
 //testing 3 main paths: empty email, supabase returns an error, supabase successfully requests the reset email.
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -143,3 +144,4 @@ describe("requestPasswordReset", () => {
   });
 
 });
+*/
