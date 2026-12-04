@@ -24,9 +24,10 @@ import Link from "next/link";
 */
 const heroImages = [
   "/images/tokyo-hero.jpg",
-  "/images/mountain.jpg",
-  "/images/outdoor.jpg",
-  "/images/roam.jpg",
+  "/images/london.jpg",
+  "/images/eiffel.jpg",
+  "/images/rome-colosseum.jpg",
+  "/images/machu-picchu.jpg"
 ];
 
 export default function Home() {
@@ -74,7 +75,7 @@ export default function Home() {
           <img
             src={heroImages[currentImage]}
             alt="Travel destination"
-            className="hero-image-photo"
+            className="hero-image"
           />
         </div>
       </section>
