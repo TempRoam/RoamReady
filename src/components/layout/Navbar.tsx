@@ -19,16 +19,22 @@ export default async function Navbar() {
       </Link>
 
       <div className="nav-links">
-        <Link href="/features">Features</Link>
-        <Link href="/about">About</Link>
+        
+        <Link href="/">Home</Link>
         <Link href="/notifications">Notifications</Link>
 
         {user ? (
+          <>
+          <Link href="/itinerary">Itinerary</Link>
+          {/* <Link href="/budget">Budget</Link> */}
+          <Link href="/profile">Profile</Link>
+
           <form action={logout}>
             <button type="submit" className="signup-button">
               Log Out
             </button>
           </form>
+          </>
         ) : (
           <>
             <Link href="/login">Log In</Link>
