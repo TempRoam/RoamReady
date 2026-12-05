@@ -204,10 +204,10 @@ export default function ItineraryPage() {
                 </section>
 
                 {/*route map placeholder*/}
-                <section className="daily-route">
+                {/* <section className="daily-route">
                     <h2>Daily route - May 12</h2>
                     <img className="route-map" src="/images/tokyo-map.jpg"/>
-                </section>
+                </section> */}
             </aside>
         </div>
         </main>
