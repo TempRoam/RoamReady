@@ -47,7 +47,7 @@ export async function requestPasswordReset(formData: FormData) {
     const supabase = createClient(cookieStore)
     const origin = (await headers()).get('origin')
 
-    const { error } = await supabase.auth.requestPasswordForEmail(email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
          //redirectTo
         redirectTo: `${origin}/auth/callback?next=/update-password`, //where the link will send the user and the callback route signs them in, then forwards them to ?next=.....
     })
