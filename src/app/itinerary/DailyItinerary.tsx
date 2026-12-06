@@ -1,5 +1,7 @@
 "use client" // for useState and onClick
 import { useState } from "react"
+import type {Activity} from "./activities"; //added import type to check the activities prop passed from page.tsx
+
 
 type View = "list" | "calendar";
 const YEAR = 2027
@@ -23,8 +25,12 @@ const calendarEvents = [
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
+//DailyItinerary.tsx recieves it
+export default function DailyItinerary(
+    {activities, 
+    }:{activities: Activity[]}
 
-export default function DailyItinerary() {
+) {
   // Stores which calendar view the user is currently viewing.
   // The default view is "list".
   const [view, setView] = useState<View>("list");
