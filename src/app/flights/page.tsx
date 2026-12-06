@@ -28,12 +28,12 @@ export default function flights() {
             {/* Title */ }
             <section className = "flight">
                 <div className = "flight-title">
-                <form className = "flight-form">
-                    <div className = "flight-search">
-                        <span className= "search-icon material-symbols-outlined"> search </span>
-                        <input className = "search-input" type = "search" placeholder = "Search"/>
+                    <div className="flight-form">
+                        <Link href="/flight-list" className="flight-search flight-search-link">
+                            <span className="search-icon material-symbols-outlined">search</span>
+                            <span>Browse All</span>
+                        </Link>
                     </div>
-                </form>
                     { /* <h1 className = "roam"> RoamReady </h1> */}
                     <Link href="/flights" className="flightTwo-button">Flights</Link>
                     <Link href="/hotel" className="hotelTwo-button">Hotel</Link>
@@ -57,8 +57,8 @@ export default function flights() {
                             <p>Want to go to an awesome adventure in Japan? 
                                You can see cool scenery like Mount Fuji and 
                                pink cherry blossoms trees. Japan also has amazing food like sushi, ramen and other type of food.
-                               This is a great destination for a memorable trip.</p>
-                            <button type = "button"> More Details </button>
+                            </p>
+                           { /* <button type = "button"> More Details </button> */}
                         </div>
                     </article>
 
@@ -70,7 +70,7 @@ export default function flights() {
                             <p>Want to go to an awesome adventure in France? 
                                 You can see cool scenery like Eiffel tower and Louvre Museum. France is known for its art, 
                                 culture, and delicious cuisine.</p>
-                            <button type = "button"> More Details </button>
+                            { /* <button type = "button"> More Details </button> */ }
                         </div>
                     </article>
 
@@ -82,7 +82,7 @@ export default function flights() {
                             <p>Want to go to an awesome adventure in Italy? 
                                 You can see cool scenery like the Colosseum and 
                                 the Leaning Tower of Pisa.</p>
-                            <button type = "button"> More Details </button>
+                            { /* <button type = "button"> More Details </button> */ }
                         </div>
                     </article>
 
@@ -94,7 +94,7 @@ export default function flights() {
                             <p>Want to go to an awesome adventure in Mexico? 
                                You can see cool scenery like the Pyramids of Giza 
                                and the beaches of Cancun.</p>
-                            <button type = "button"> More Details </button>
+                            { /* <button type = "button"> More Details </button> */ }
                         </div>
                     </article>
                 </div>
