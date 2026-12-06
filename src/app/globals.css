@@ -560,6 +560,27 @@ g) The hotel page CSS has algorithm of display flex and grid
   flex-direction: column;
 }
 
+.hotel-itinerary-action {
+    display: flex;
+    justify-content: flex-end;
+    padding: 32px 16px 48px;
+}
+
+.hotel-itinerary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 12px;
+    background-color: #2F4538;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
+
 /* 
 a) Module flight page CSS
 b) Date of Code created: October 10th 2026 Last Updated: Today

@@ -250,14 +250,19 @@ export default function hotelpage() {
                     </article>
                 </div>
             </section>
+            <div className="hotel-itinerary-action">
+                <Link href="/itinerary" className="hotel-itinerary-link">
+                    Itinerary <span aria-hidden="true">→</span>
+                </Link>
+            </div>
 
 
             {/* footer */ }
             <footer className="footer">
                 <p>Copyright 2026 RoamReady. All rights reserved.</p>
                 <div className="footer-links">
-                    <Link href="/about">About</Link>
-                    <Link href="/features">Features</Link>
+                    {/* <Link href="/about">About</Link>
+                    <Link href="/features">Features</Link> */}
                 </div>
             </footer>
         </main>

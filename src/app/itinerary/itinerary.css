@@ -476,6 +476,27 @@
   text-underline-offset: 4px;
 }
 
+.itinerary-back-to-hotel {
+    display: flex;
+    justify-content: flex-start;
+    padding: 24px 16px 40px;
+}
+
+.itinerary-back-to-hotel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background-color: #2F4538;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
 /* 7. Map */
 /* .daily-route {
   padding: 16px;

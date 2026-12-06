@@ -210,6 +210,21 @@ export default function ItineraryPage() {
                 </section> */}
             </aside>
         </div>
+
+        <div className="itinerary-back-to-hotel">
+            <Link href="/hotel" className="itinerary-back-to-hotel-link">
+                <span aria-hidden="true">←</span> Back to Hotels
+            </Link>
+        </div>
+
+        {/* footer */ }
+            <footer className="footer">
+                <p>Copyright 2026 RoamReady. All rights reserved.</p>
+                <div className="footer-links">
+                    {/* <Link href="/about">About</Link> */}
+                    {/* <Link href="/features">Features</Link> */}
+                </div>
+            </footer>
         </main>
     );
 }

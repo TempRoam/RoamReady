@@ -104,8 +104,8 @@ export default function flights() {
             <footer className="footer">
                 <p>Copyright 2026 RoamReady. All rights reserved.</p>
                 <div className="footer-links">
-                    <Link href="/about">About</Link>
-                    <Link href="/features">Features</Link>
+                    {/* <Link href="/about">About</Link>
+                    <Link href="/features">Features</Link> */}
                 </div>
             </footer>
         </main>
