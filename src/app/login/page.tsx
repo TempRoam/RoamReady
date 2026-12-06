@@ -27,7 +27,8 @@
  * google authentication server action, shared signup.module.css, shared submitbutton
  */
 
-import { login, signInWithGoogle } from './actions' //both actions now live in ./actions.ts
+import { login } from './actions' //login action lives in ./actions.ts
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
 import Link from 'next/link'; //forgot pass added + line 30
 //resuing styles and button from sign up
 //the login process happens in the login server action in ./action.ts
@@ -63,11 +64,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
           </form>
 
 <p className={styles.divider}>or</p>
-<form action={signInWithGoogle}>
-  <SubmitButton className={styles.googleButton} pendingText="Loading Google...">
-    Continue with Google
-    </SubmitButton>
-    </form>
+<GoogleSignInButton className={styles.googleButton} />
 
 
      </main>

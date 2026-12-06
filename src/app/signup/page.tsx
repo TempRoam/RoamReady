@@ -46,7 +46,8 @@ through Supabase.
 
 
 
-import { signup, signInWithGoogle } from '../login/actions' //the account is created by the signup server action in, ../login/action.ts, whcih talks to supabase
+import { signup } from '../login/actions' //the account is created by the signup server action in, ../login/action.ts, whcih talks to supabase
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton'
 import styles from './signup.module.css' //for this page only, this isn't connected to the global.css
 import SubmitButton from './SubmitButton' //"create" button, disbales while submitting
 
@@ -79,11 +80,7 @@ export default async function SignupPage(props: { searchParams: Promise<{ error?
           </form>
 
           <p className={styles.divider}>or</p>
-          <form action={signInWithGoogle}>
-            <SubmitButton className={styles.googleButton} pendingText="Loading Google...">
-              Continue with Google
-            </SubmitButton>
-          </form>
+          <GoogleSignInButton className={styles.googleButton} />
 
      </main>
     )
