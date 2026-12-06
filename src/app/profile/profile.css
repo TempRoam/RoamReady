@@ -1,25 +1,97 @@
-.profile-page {
+.profile-row {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+}
+
+.profile-navbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100vh;
+    padding-top: 104px;
+    padding-left: 420px;
+}
+
+.profile-background {
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 10px;
+    width: 140px;
+    height: 140px;
     display: flex;
     justify-content: center;
     align-items: center;
+
+}
+
+.profile-buttons {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    /*border: 1px solid gray;
+    border-radius: 5px;
+    padding: 10px; */
+
+}
+.button {
+    width: 100px;
+    padding: 5px;
+}
+
+.edit-button {
+    background-color: #DAE6D5;
+    color: #2F4538;
+    border-radius: 5px;
+}
+
+.button:hover {
+    background-color: #DAE6D5;
+    color: #2F4538;
+    border-radius: 5px;
+}
+
+
+
+.profile-page {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     height: 100vh;
+    padding-right: 400px;
+    
 }
 
 .profile-form {
-    zoom: 1.4;
+    display: flex;
+    justify-content: center;
+    padding: 40px 100px;
 }
 
 form {
     box-sizing: border-box;
     background-color: white;
-    padding: 20px;
+    padding: 20px 20px;
     display: flex;
+    border-radius: 10px;
+}
+
+.profile-container {
+    display: flex;
+    flex-direction: column;
 }
 
 .profile-picture {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.profile-picture h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: #2F4538;
+    font-weight: bold;
 }
 
 .profile-picture img {
@@ -30,33 +102,60 @@ form {
     margin-bottom: 10px;
 }
 
-.profile-picture input  {
-    width: 91px;
+.profile-picture input[type="file"] {
+    font-size: 0;
 }
 
-input {
-    border: 1px solid black;
-}
-
-.profile-container {
-    display: flex;
-    flex-direction: column;
-}
-
-.profile-buttons {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid gray;
+.profile-picture input[type="file"]::file-selector-button {
+    color: #2F4538;
+    border: 1px solid #2F4538;
     border-radius: 5px;
-    margin-left: 20px;
-    padding: 10px;
-}
-.button {
-    width: 100px;
+    padding: 0px 1px;
+    cursor: pointer;
+    font-size: 12px;
 }
 
-.button:hover {
-    background-color: lightgreen;
-    color: darkgreen;
+.profile-picture input[type="file"]::file-selector-button:hover {
+    background-color: #2F4538;
+    color: white;
+}
+
+/*.profile-picture input  {
+    font-size: 12px;
+}*/
+
+.Name {
+    font-size: 16px;
+}
+
+.UserName {
+    font-size: 16px;
+}
+
+.AboutYou {
+    font-size: 16px;
+}
+
+.profile-input {
+    border: 1px solid #9ab596;
     border-radius: 5px;
+}
+
+.BigText {
+    width: 300px;
+    height: 100px;
+    border: 1px solid #9ab596;
+    border-radius: 5px;
+}
+
+.character-limit {
+    align-self: flex-end;
+}
+
+.buttonSave {
+    background-color: #2F4538;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    cursor: pointer;
+    width: fit-content;
 }
