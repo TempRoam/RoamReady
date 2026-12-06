@@ -2,15 +2,16 @@
 
 /**
  * a) Module Name: Auth Actions
- * b) Date of Code: October 9, 2026 - October 28, 2026
- * c) Programmer's Name: Peter Kimberley
+ * b) Date of Code: October 9, 2026 - December 6, 2026
+ * c) Programmer's Name: Peter Kimberley & Daniela Chavez
  * d) Brief Description: Server-side remote procedure calls ('use server') executing in Node.js
- *    to handle user authentication (login, signup, signout) with Supabase Auth and manage
- *    encrypted HTTP-only session cookies.
+ *    to handle user authentication (login, signup, logout/signout, Google OAuth) with Supabase Auth
+ *    and manage encrypted HTTP-only session cookies.
  * e) Important Functions:
  *    - login(formData: FormData): Validates email/password credentials and establishes an active session.
  *    - signup(formData: FormData): Registers a new user account in Supabase Auth and sets session cookies.
- *    - signout(): Revokes the active session token and clears auth cookies.
+ *    - logout() / signout(): Revokes the active session token and clears auth cookies.
+ *    - signInWithGoogle(): Initiates Google OAuth login redirecting to /auth/callback.
  * f) Important Data Structures:
  *    - FormData: W3C standard key-value representation of HTML form submissions.
  *    - ReadonlyRequestCookies: Next.js asynchronous cookie store representing HTTP request headers.
@@ -22,92 +23,89 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/utils/supabase/server'
 import { cookies, headers } from 'next/headers'
+import { createClient } from '@/utils/supabase/server'
+
+// Builds the site's own origin (works on localhost and on Vercel)
+async function getOrigin() {
+  const headerList = await headers()
+  const host = headerList.get('x-forwarded-host') || headerList.get('host')
+  const proto = headerList.get('x-forwarded-proto') || 'http'
+  return headerList.get('origin') || (host ? `${proto}://${host}` : 'http://localhost:3000')
+}
+
+// Redirects back to a page with a URL-encoded error message
+function fail(path: string, message: string): never {
+  redirect(`${path}?error=${encodeURIComponent(message)}`)
+}
 
 export async function login(formData: FormData) {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
+  const email = ((formData.get('email') as string) ?? '').trim()
+  const password = (formData.get('password') as string) ?? ''
 
-  const email = formData.get('email') as string
-  const password = formData.get('password') as string
+  if (!email || !password) fail('/login', 'Missing email or password')
 
-  if (!email || !password) {
-    redirect('/login?error=Missing email or password')
-  }
+  const supabase = createClient(await cookies())
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
 
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
+  if (error) fail('/login', error.message)
 
-  if (error) {
-    redirect(`/login?error=${encodeURIComponent(error.message)}`)
-  }
-
-  revalidatePath('/', 'layout')
+  revalidatePath('/', 'layout') // makes the Navbar re-render as logged in
   redirect('/')
 }
 
 export async function signup(formData: FormData) {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
+  const email = ((formData.get('email') as string) ?? '').trim()
+  const password = (formData.get('password') as string) ?? ''
+  const fullName = ((formData.get('fullName') as string) ?? '').trim()
 
-  const email = formData.get('email') as string
-  const password = formData.get('password') as string
-  const fullName = formData.get('fullName') as string
+  if (!email || !password) fail('/signup', 'Missing email or password')
 
-  if (!email || !password) {
-    redirect('/signup?error=Missing email or password')
-  }
+  const supabase = createClient(await cookies())
+  const origin = await getOrigin()
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: {
-        full_name: fullName,
-      }
-    }
+      data: { full_name: fullName },
+      emailRedirectTo: `${origin}/auth/callback`,
+    },
   })
 
-  if (error) {
-    redirect(`/signup?error=${encodeURIComponent(error.message)}`)
+  if (error) fail('/signup', error.message)
+
+  // With email confirmation turned on there is no session until the user clicks the link in their email
+  if (!data.session) {
+    redirect(`/login?message=${encodeURIComponent('Check your email to confirm your account, then log in.')}`)
   }
 
   revalidatePath('/', 'layout')
   redirect('/')
 }
 
-export async function signInWithGoogle() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
+export async function logout() {
+  const supabase = createClient(await cookies())
+  await supabase.auth.signOut()
 
-  const headerList = await headers()
-  const host = headerList.get('x-forwarded-host') || headerList.get('host')
-  const proto = headerList.get('x-forwarded-proto') || 'http'
-  const origin = headerList.get('origin') || (host ? `${proto}://${host}` : 'http://localhost:3000')
-
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: `${origin}/auth/callback`,
-    },
-  })
-
-  if (error) {
-    redirect('/login?error=Could not authenticate with Google')
-  }
-
-  if (data?.url) {
-    redirect(data.url)
-  }
+  revalidatePath('/', 'layout') // makes the Navbar re-render as logged out
+  redirect('/login')
 }
 
 export async function signout() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
-  await supabase.auth.signOut()
-  revalidatePath('/', 'layout')
-  redirect('/login')
+  return logout()
+}
+
+export async function signInWithGoogle() {
+  const supabase = createClient(await cookies())
+  const origin = await getOrigin()
+
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${origin}/auth/callback` },
+  })
+
+  if (error || !data?.url) fail('/login', 'Could not authenticate with Google')
+
+  redirect(data.url)
 }

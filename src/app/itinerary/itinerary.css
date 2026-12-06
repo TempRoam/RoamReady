@@ -1,4 +1,28 @@
 /*Hero Content*/
+/* Module 
+   A. Module Name: RoamReady Itinerary Page (css file)
+   B. Date Created:  October 28  Date Last Modified: November 13
+   C. Programmer: Gisselle Francisco 
+   D. Brief Description of Module:
+      Styles the static preview of a five-day trip to Tokyo, Japan, from May 12-16, 2027. It defines the appearance of the trip header, date tabs, May 12 activity timeline, and sidebar. Related component: src/app/itinerary/page.tsx
+
+      This module consists of two files.
+      src/app/itinerary/page.tsx
+      src/app/itinerary/itinerary.css
+
+   E. Important Functions and Components
+      The browser applies the stylesheet to matching elements, class names, and button staters from the itinerary page. 
+      .trip-hero places the trip text and image in two equal columns. 
+      .trip-days defines five equal columns for the date tabs.
+      .itinerary-layout positions the activity area besides the sidebar.
+      These rules produce the page's visual layout and styling.
+   F. Important data structure in class/methods
+      The stylesheet uses no custom data structures. The activity timeline is an ordered list in page.tsx. The .culture, .food, and .sightseeing classes define category badge colors.
+
+   G. Briefly describe any algorithm that you may have used and why did you select it upon other algorithms where more than one option exists. 
+      The stylesheet uses no custom algorithm. I chose CSS Grid to align the time, marker, and activity card across timeline rows. I used Flexbox for the trip dates and location so they can wrap when space is limited. A ::before pseudo-element draws the vertical connector on each timeline row except the last.
+
+*/
 .trip-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -94,6 +118,28 @@
 }
 
 /*Day cards*/
+/*Current cards*/
+.day-tab-current{
+  display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 68px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.day-tab-current span {
+  font-size: 12px;
+}
+
+.day-tab-current strong {
+  font-size: 18px;
+}
+
 .trip-days {
     display: grid;
     grid-template-columns: repeat(5, minmax(0,1fr));
@@ -162,8 +208,8 @@
 }
 
 .view-button{
-    background-color: #eef3ea;
-    color: #374151;
+     background-color: #2F4538;
+    color: #ffff;
 }
 
 .view-button.selected, .add-activity-button {
@@ -176,6 +222,16 @@
     opacity: 1;
     cursor: default;
 }
+
+/* D ADDED: List and Calendar buttons are clickable now */
+.view-button {
+    cursor: pointer;
+}
+
+.view-button:not(.selected):hover {
+    background-color: #dfe8da;
+}
+/* END OF ADDED */
 
 /*Timeline*/
 
@@ -216,7 +272,7 @@
     white-space: nowrap;
 }
 
-.timeline-marker{
+.timeline-maker{
     position: relative;
     z-index: 1;
     width: 18px;
@@ -228,12 +284,12 @@
 }
 
 /*Activity Cards*/
-.activity-card.activity-card {
+.activity-card {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
   align-items: start;
   gap: 16px;
-  padding: 8px;
+  padding: 20px;
   border: 1px solid #e1e6e4;
   border-radius: 10px;
 }
@@ -270,6 +326,7 @@
 }
 
 .activity-category {
+  display: inline-block;
   margin-top: 6px;
   padding: 8px 12px;
   border-radius: 30px;
@@ -292,6 +349,68 @@
   color: #2464a3;
   background-color: #e6f1ff;
 }
+
+.daily-itinerary{
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20;
+}
+
+/* ADDED: Calendar view (shown instead of the timeline when Calendar is selected) */
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 6px;
+  text-align: center;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calendar-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 88px;
+  padding: 8px;
+  border: 1px solid #e1e6e4;
+  border-radius: 8px;
+}
+
+.calendar-cell.empty {
+  border: none;
+}
+
+/* May 12-16, the trip days */
+.calendar-cell.in-trip {
+  background-color: #eef3ea;
+  border-color: #56845b;
+}
+
+.calendar-day {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Colors come from the existing .culture, .food and .sightseeing classes */
+.calendar-event {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* END OF ADDED */
 
 /* 6. Trip overview */
 .trip-overview,
@@ -357,8 +476,29 @@
   text-underline-offset: 4px;
 }
 
+.itinerary-back-to-hotel {
+    display: flex;
+    justify-content: flex-start;
+    padding: 24px 16px 40px;
+}
+
+.itinerary-back-to-hotel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background-color: #2F4538;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
 /* 7. Map */
-.daily-route {
+/* .daily-route {
   padding: 16px;
 }
 
@@ -372,6 +512,20 @@
   height: 240px;
   object-fit: cover;
   border-radius: 8px;
-}
+} */
 
 /*create @media for different screen sizes*/
+
+/* ADDED: smaller calendar cells on narrow screens */
+@media (max-width: 700px) {
+  .calendar-cell {
+    min-height: 64px;
+    padding: 4px;
+  }
+
+  .calendar-event {
+    font-size: 10px;
+  }
+}
+
+/* END OF ADDED */
