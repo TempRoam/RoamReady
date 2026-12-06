@@ -179,7 +179,7 @@ body {
 /*Smaller frame for mobile screens*/
 @media (max-width: 768px) {
   .hero-image {
-    height: 300px;
+    height: auto;
   }
 }
 
