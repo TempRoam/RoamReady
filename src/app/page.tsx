@@ -48,11 +48,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-content">
           <h1>
-            Dream it.
+            Start.
+            
             <br />
-            Plan it.
-            <br />
-            <span>Roam.</span>
+            <span>Roaming.</span>
           </h1>
 
           <p>
